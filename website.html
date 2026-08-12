@@ -1,0 +1,965 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raadi Clinic | Modern Medical Care</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #172033;
+    background: #f7fbff;
+    line-height: 1.6;
+}
+
+:root {
+    --primary: #087f8c;
+    --secondary: #19a7a8;
+    --dark: #102a43;
+    --light: #e9f8f8;
+    --white: #ffffff;
+}
+
+/* NAVBAR */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #e5eef2;
+}
+
+nav {
+    max-width: 1200px;
+    margin: auto;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 14px;
+    background: linear-gradient(135deg,var(--primary),var(--secondary));
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+nav a {
+    text-decoration: none;
+    color: #34495e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+.nav-btn {
+    background: var(--primary);
+    color: white !important;
+    padding: 12px 19px;
+    border-radius: 10px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 720px;
+    padding: 150px 25px 80px;
+    background:
+        radial-gradient(circle at 80% 30%, rgba(25,167,168,.18), transparent 35%),
+        linear-gradient(135deg,#f5fcff,#eafafa);
+    overflow: hidden;
+}
+
+.hero-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    padding: 9px 15px;
+    border-radius: 30px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.06);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(45px,6vw,72px);
+    line-height: 1.05;
+    color: var(--dark);
+    margin-bottom: 24px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    color: #607386;
+    max-width: 580px;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.primary {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 12px 25px rgba(8,127,140,.25);
+}
+
+.primary:hover {
+    transform: translateY(-3px);
+}
+
+.secondary {
+    background: white;
+    color: var(--dark);
+    border: 1px solid #dce8ed;
+}
+
+.secondary:hover {
+    transform: translateY(-3px);
+}
+
+/* HERO CARD */
+
+.hero-card {
+    position: relative;
+    min-height: 450px;
+    border-radius: 35px;
+    background: linear-gradient(145deg,#087f8c,#19a7a8);
+    padding: 35px;
+    color: white;
+    box-shadow: 0 30px 70px rgba(8,127,140,.25);
+    overflow: hidden;
+}
+
+.hero-card::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border: 35px solid rgba(255,255,255,.08);
+    border-radius: 50%;
+    right: -80px;
+    top: -80px;
+}
+
+.doctor-icon {
+    height: 260px;
+    border-radius: 25px;
+    background: rgba(255,255,255,.13);
+    display: grid;
+    place-items: center;
+    font-size: 110px;
+    margin-bottom: 25px;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stars {
+    color: #ffd166;
+    letter-spacing: 2px;
+}
+
+/* SECTION */
+
+section {
+    padding: 95px 25px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 55px;
+}
+
+.section-title small {
+    color: var(--primary);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.section-title h2 {
+    font-size: 40px;
+    color: var(--dark);
+    margin: 10px 0;
+}
+
+.section-title p {
+    color: #718096;
+}
+
+/* FEATURES */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.feature {
+    background: white;
+    padding: 35px;
+    border-radius: 22px;
+    border: 1px solid #e6eff3;
+    transition: .3s;
+}
+
+.feature:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 20px 45px rgba(18,52,77,.08);
+}
+
+.feature-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: var(--light);
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.feature h3 {
+    margin-bottom: 10px;
+    color: var(--dark);
+}
+
+.feature p {
+    color: #718096;
+}
+
+/* ABOUT */
+
+.about {
+    background: white;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.about-image {
+    min-height: 430px;
+    border-radius: 30px;
+    background: linear-gradient(135deg,#dff6f5,#effaff);
+    display: grid;
+    place-items: center;
+    font-size: 150px;
+    position: relative;
+}
+
+.floating-card {
+    position: absolute;
+    bottom: 25px;
+    right: -25px;
+    background: white;
+    padding: 18px 22px;
+    border-radius: 17px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.1);
+    font-weight: 700;
+}
+
+.about h2 {
+    font-size: 42px;
+    color: var(--dark);
+    margin: 10px 0 20px;
+}
+
+.about p {
+    color: #687b8d;
+    margin-bottom: 20px;
+}
+
+/* REVIEWS */
+
+.reviews {
+    background: #f1f9fa;
+}
+
+.review-summary {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.big-rating {
+    font-size: 60px;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.review {
+    background: white;
+    padding: 30px;
+    border-radius: 22px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.04);
+}
+
+.review-stars {
+    color: #f5b700;
+    margin-bottom: 17px;
+}
+
+.review p {
+    color: #566b7c;
+    font-style: italic;
+}
+
+.reviewer {
+    margin-top: 20px;
+    font-weight: 700;
+}
+
+/* CONTACT */
+
+.contact {
+    background: white;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.contact-card {
+    background: #f5fbfc;
+    border-radius: 25px;
+    padding: 35px;
+}
+
+.contact-item {
+    display: flex;
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.contact-item-icon {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: white;
+    border-radius: 14px;
+    font-size: 22px;
+}
+
+.contact-item h4 {
+    color: var(--dark);
+}
+
+.contact-item p {
+    color: #6c7e8f;
+    font-size: 14px;
+}
+
+.map {
+    min-height: 430px;
+    border-radius: 25px;
+    background: linear-gradient(135deg,#dff4f4,#edf8ff);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.map-icon {
+    font-size: 65px;
+}
+
+/* CTA */
+
+.cta {
+    padding: 70px 25px;
+}
+
+.cta-box {
+    max-width: 1200px;
+    margin: auto;
+    border-radius: 30px;
+    padding: 60px;
+    background: linear-gradient(135deg,var(--dark),var(--primary));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.cta h2 {
+    font-size: 36px;
+}
+
+.cta p {
+    opacity: .8;
+    margin-top: 8px;
+}
+
+.cta .btn {
+    background: white;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0d2233;
+    color: white;
+    padding: 45px 25px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+footer p {
+    color: #9fb1c0;
+    font-size: 14px;
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+
+    nav ul {
+        display: none;
+    }
+
+    .hero-container,
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .features,
+    .review-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding-top: 125px;
+    }
+
+    .hero-card {
+        min-height: 380px;
+    }
+
+    .about-image {
+        min-height: 330px;
+    }
+
+    .cta-box {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 40px 30px;
+    }
+
+    .footer-container {
+        flex-direction: column;
+    }
+}
+
+/* ANIMATION */
+
+.fade {
+    animation: fadeUp .8s ease both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <div class="logo">
+        <div class="logo-icon">✚</div>
+        Raadi Clinic
+    </div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a class="nav-btn" href="#contact">Book Visit</a>
+</nav>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+<div class="hero-container">
+
+    <div class="fade">
+
+        <div class="badge">
+            ● Trusted Medical Clinic
+        </div>
+
+        <h1>
+            Better Care.<br>
+            <span>Better Health.</span>
+        </h1>
+
+        <p>
+            Welcome to Raadi Clinic — providing compassionate,
+            professional and patient-focused medical care in
+            Shivalik City, Sahibzada Ajit Singh Nagar.
+        </p>
+
+        <div class="buttons">
+            <a href="#contact" class="btn primary">Book a Visit →</a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Raadi+Clinic+Sector+127+Shivalik+City+Punjab"
+               target="_blank"
+               class="btn secondary">
+                📍 Get Directions
+            </a>
+        </div>
+
+    </div>
+
+
+    <div class="hero-card fade">
+
+        <div class="doctor-icon">
+            🩺
+        </div>
+
+        <h2>Raadi Clinic</h2>
+
+        <p style="opacity:.85;margin:7px 0 18px;">
+            Medical Clinic · Shivalik City
+        </p>
+
+        <div class="rating">
+            <strong>4.9</strong>
+            <span class="stars">★★★★★</span>
+            <span>(35 Reviews)</span>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- SERVICES -->
+
+<section>
+<div class="container">
+
+<div class="section-title">
+    <small>Our Approach</small>
+    <h2>Healthcare With a Human Touch</h2>
+    <p>
+        We focus on creating a comfortable and welcoming
+        experience while delivering professional medical care.
+    </p>
+</div>
+
+<div class="features">
+
+    <div class="feature">
+        <div class="feature-icon">🩺</div>
+        <h3>Professional Care</h3>
+        <p>
+            Patient-focused medical care delivered with
+            professionalism and attention.
+        </p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">❤️</div>
+        <h3>Patient First</h3>
+        <p>
+            We believe every patient deserves respectful,
+            compassionate and personalized attention.
+        </p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">⭐</div>
+        <h3>Highly Rated</h3>
+        <p>
+            Rated 4.9 out of 5 based on 35 Google reviews
+            from patients.
+        </p>
+    </div>
+
+</div>
+</div>
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+<div class="container">
+
+<div class="about-grid">
+
+    <div class="about-image">
+        🏥
+        <div class="floating-card">
+            ⭐ 4.9 / 5 Patient Rating
+        </div>
+    </div>
+
+    <div>
+
+        <small style="color:#087f8c;font-weight:800;letter-spacing:2px;">
+            ABOUT RAADI CLINIC
+        </small>
+
+        <h2>Healthcare You Can Feel Comfortable With</h2>
+
+        <p>
+            Raadi Clinic is a medical clinic located in
+            Shivalik City, Sahibzada Ajit Singh Nagar, Punjab.
+        </p>
+
+        <p>
+            Our goal is to provide patients with a professional,
+            welcoming and comfortable healthcare experience.
+        </p>
+
+        <a href="#contact" class="btn primary">
+            Visit Our Clinic →
+        </a>
+
+    </div>
+
+</div>
+</div>
+</section>
+
+
+<!-- REVIEWS -->
+
+<section class="reviews" id="reviews">
+<div class="container">
+
+<div class="section-title">
+    <small>Patient Reviews</small>
+    <h2>What Patients Say</h2>
+</div>
+
+<div class="review-summary">
+
+    <div class="big-rating">4.9</div>
+
+    <div class="stars" style="font-size:25px;">
+        ★★★★★
+    </div>
+
+    <p>Based on 35 Google Reviews</p>
+
+</div>
+
+
+<div class="review-grid">
+
+    <div class="review">
+        <div class="review-stars">★★★★★</div>
+
+        <p>
+            "I met with such a great doctor, very humble,
+            soft spoken and knowledgeable."
+        </p>
+
+        <div class="reviewer">— Patient Review</div>
+    </div>
+
+
+    <div class="review">
+        <div class="review-stars">★★★★★</div>
+
+        <p>
+            "Had Great experience."
+        </p>
+
+        <div class="reviewer">— Patient Review</div>
+    </div>
+
+
+    <div class="review">
+        <div class="review-stars">★★★★★</div>
+
+        <p>
+            "A humble and polite couple serving the society!"
+        </p>
+
+        <div class="reviewer">— Patient Review</div>
+    </div>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+<div class="container">
+
+<div class="section-title">
+    <small>Contact Us</small>
+    <h2>Visit Raadi Clinic</h2>
+    <p>
+        Find us in Shivalik City, Sahibzada Ajit Singh Nagar.
+    </p>
+</div>
+
+
+<div class="contact-grid">
+
+    <div class="contact-card">
+
+        <div class="contact-item">
+
+            <div class="contact-item-icon">📍</div>
+
+            <div>
+                <h4>Clinic Address</h4>
+                <p>
+                    House no. 535-A, behind Mona apartments,
+                    Sector 127, Shivalik City,
+                    Sahibzada Ajit Singh Nagar,
+                    Punjab 140307
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="contact-item">
+
+            <div class="contact-item-icon">🕘</div>
+
+            <div>
+                <h4>Opening Hours</h4>
+                <p>
+                    Opens at 9:00 AM
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="contact-item">
+
+            <div class="contact-item-icon">⭐</div>
+
+            <div>
+                <h4>Google Rating</h4>
+                <p>
+                    4.9 / 5 · 35 Reviews
+                </p>
+            </div>
+
+        </div>
+
+
+        <a
+        class="btn primary"
+        href="https://www.google.com/maps/search/?api=1&query=House+no.+535-A,+Sector+127,+Shivalik+City,+Punjab+140307"
+        target="_blank">
+            📍 Open in Google Maps
+        </a>
+
+    </div>
+
+
+    <div class="map">
+
+        <div>
+
+            <div class="map-icon">📍</div>
+
+            <h2>Shivalik City</h2>
+
+            <p>
+                Sector 127, Sahibzada Ajit Singh Nagar,
+                Punjab 140307
+            </p>
+
+            <br>
+
+            <a
+            href="https://www.google.com/maps/search/?api=1&query=House+no.+535-A,+behind+Mona+apartments,+Sector+127,+Shivalik+City,+Punjab+140307"
+            target="_blank"
+            class="btn primary">
+                Get Directions
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+</div>
+</section>
+
+
+<!-- CTA -->
+
+<div class="cta">
+
+<div class="cta-box">
+
+    <div>
+        <h2>Looking for quality medical care?</h2>
+
+        <p>
+            Visit Raadi Clinic in Shivalik City.
+        </p>
+    </div>
+
+    <a href="#contact" class="btn">
+        Plan Your Visit →
+    </a>
+
+</div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="footer-container">
+
+    <div>
+        <div class="logo" style="color:white;">
+            <div class="logo-icon">✚</div>
+            Raadi Clinic
+        </div>
+
+        <p style="margin-top:12px;">
+            Professional & compassionate medical care.
+        </p>
+    </div>
+
+    <div>
+        <p>
+            © 2026 Raadi Clinic. All rights reserved.
+        </p>
+    </div>
+
+</div>
+
+</footer>
+
+</body>
+</html>
+```
